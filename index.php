@@ -9,7 +9,7 @@ if(!isset($_SESSION['user_id'])){
 }
 
 // Fetch transactions
-$stmt = $pdo->query("SELECT * FROM transactions");
+$stmt = $pdo->query("SELECT * FROM transactions WHERE user_id = {$_SESSION['user_id']} ORDER BY id DESC");
 ?>
 
 <!DOCTYPE html>
